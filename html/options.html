@@ -1,54 +1,85 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>WebRTC Leak Prevent</title>
-    <style>
-      body {
-        font-family: sans-serif;
-        padding: 1rem;
-      }
-      #content {
-        margin-bottom: 2rem;
-      }
-      label {
-        font-weight: bold;
-      }
-    </style>
+    <meta charset="utf-8">
+    <title data-i18n="appName">WebRTC Leak Prevent</title>
+    <link rel="stylesheet" href="/css/options.css">
   </head>
   <body>
-    <h3>WebRTC Leak Prevention Options</h3>
+    <main class="panel">
+      <div class="header">
+        <div class="brand">
+          <img src="/img/icon128.png" alt="WebRTC Leak Prevent icon" data-i18n-attr="alt:brand_alt">
+        </div>
+        <div>
+          <p class="eyebrow" data-i18n="eyebrow">Privacy control</p>
+          <h1 data-i18n="heroTitle">WebRTC Leak Prevent</h1>
+        </div>
+      </div>
 
-    <div id="content">
-      <p>
-        <label for="policy">WebRTC IP handling policy:</label><br>
-        <select id="policy">
-          <option value="default_public_interface_only">Use the default public interface only</option>
-          <option value="default_public_and_private_interfaces">Use both public and private interfaces</option>
-          <option value="disable_non_proxied_udp">Disable non-proxied UDP (force proxy)</option>
-        </select>
-      </p>
+      <div id="content" class="card">
+        <div class="field">
+          <div>
+            <label for="policyToggle" data-i18n="policy_label">WebRTC IP handling policy</label>
+            <p class="hint" data-i18n="policy_hint">Choose how WebRTC shares network information while you browse.</p>
+          </div>
+          <div class="select-wrap">
+            <div class="dropdown" id="policyDropdown">
+              <button class="dropdown-toggle" id="policyToggle" type="button" aria-haspopup="listbox" aria-expanded="false">
+                <span class="dropdown-label" data-i18n="option_default_public">Use the default public interface only</span>
+                <span class="dropdown-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="dropdown-menu" role="listbox">
+                <button class="dropdown-option" type="button" role="option" data-value="default_public_interface_only" data-i18n="option_default_public">
+                  Use the default public interface only
+                </button>
+                <button class="dropdown-option" type="button" role="option" data-value="default_public_and_private_interfaces" data-i18n="option_public_private">
+                  Use both public and private interfaces
+                </button>
+                <button class="dropdown-option" type="button" role="option" data-value="disable_non_proxied_udp" data-i18n="option_disable_udp">
+                  Disable non-proxied UDP (force proxy)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
 
-      <p>
-        <a href="https://github.com/a449707101729771095/WebRTC-Leak-Prevent/blob/master/DOCUMENTATION.md#what-do-the-settings-mean-and-do" target="_blank">
-          <em>What do these options mean?</em>
-        </a>
-      </p>
-    </div>
+        <div class="support">
+          <a href="https://github.com/moalimirinfinity/WebRTC-Leak-Prevent/blob/master/DOCUMENTATION.md#what-do-the-settings-mean-and-do" target="_blank" rel="noopener noreferrer" data-i18n="support_link">
+            What do these options mean?
+          </a>
+        </div>
 
-    <div id="incognito">
-      <strong>Incognito protection:</strong>
-      <p id="incognitoAllowed" style="color:green;">Enabled</p>
-      <p id="incognitoDisallowed" style="color:red;">
-        Not enabled.
-        <a style="color:red;" href="https://github.com/a449707101729771095/WebRTC-Leak-Prevent/blob/master/DOCUMENTATION.md#what-is-incognito-protection" target="_blank">
-          <em>Learn more.</em>
-        </a>
-      </p>
-    </div>
+        <div class="actions">
+          <button id="test-leak-btn" class="btn" type="button" data-i18n="test_leak_btn">
+            Test for Leaks
+          </button>
+        </div>
+      </div>
 
-    <p style="color:grey; text-align: center; margin-top: 2rem;">
-      <a href="https://github.com/a449707101729771095/WebRTC-Leak-Prevent" target="_blank">GitHub source</a>
-    </p>
+      <div id="incognito" class="card">
+        <p class="section-title" data-i18n="incognito_title">Incognito protection</p>
+
+        <p id="incognitoAllowed" class="status">
+          <span class="dot" aria-hidden="true"></span>
+          <span data-i18n="incognito_allowed">Enabled for private browsing.</span>
+        </p>
+        <p id="incognitoDisallowed" class="status">
+          <span class="dot" aria-hidden="true"></span>
+          <span>
+            <span data-i18n="incognito_disallowed">Not enabled.</span>
+            <a href="https://github.com/moalimirinfinity/WebRTC-Leak-Prevent/blob/master/DOCUMENTATION.md#what-is-incognito-protection" target="_blank" rel="noopener noreferrer" data-i18n="incognito_learn_more">
+              Learn more
+            </a>
+            <span data-i18n="incognito_allow_help">about allowing this extension in Incognito.</span>
+          </span>
+        </p>
+      </div>
+
+      <div class="footer">
+        <a href="https://github.com/moalimirinfinity/WebRTC-Leak-Prevent" target="_blank" rel="noopener noreferrer" data-i18n="footer_github">GitHub source</a>
+      </div>
+    </main>
 
     <script src="/js/options.js"></script>
   </body>
