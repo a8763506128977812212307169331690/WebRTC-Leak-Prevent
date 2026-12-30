@@ -1,6 +1,8 @@
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener((details) => {
   // Open the options page upon install
-  chrome.runtime.openOptionsPage();
+  if (details.reason === "install") {
+    chrome.runtime.openOptionsPage();
+  }
 
   // Set default WebRTC handling policy if not already set
   chrome.storage.local.get("rtcIPHandling", (items) => {
